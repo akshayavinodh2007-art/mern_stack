@@ -7,3 +7,5 @@ coverage/
 logs/
 uploads/
 .vercel/
+frontend/.git-backup/
+frontend/node_modules/
