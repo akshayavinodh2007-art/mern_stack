@@ -1,11 +1,22 @@
+
 import mongoose from "mongoose";
+import dotenv from "dotenv";
+import dns from "node:dns";
+
+dotenv.config();
+
+// Fix MongoDB Atlas DNS resolution locally
+// GitHub Actions will use its own DNS configuration
+if (!process.env.CI) {
+    dns.setServers(["8.8.8.8", "8.8.4.4"]);
+}
 
 // Connect to MongoDB test database
 export const connectTestDB = async () => {
-    const mongoURI = process.env.MONGO_URI;
+    const mongoURI = process.env.MONGO_URL;
 
     if (!mongoURI) {
-        throw new Error("MONGO_URI is missing");
+        throw new Error("MONGO_URL is missing");
     }
 
     await mongoose.connect(mongoURI, {
